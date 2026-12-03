@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: snaplink
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/snaplink}
+    username: ${DB_USERNAME:snaplink}
+    password: ${DB_PASSWORD:snaplink}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway migrations
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 500ms
+  threads:
+    virtual:
+      enabled: true        # Java 21 virtual threads for request handling
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+server:
+  port: 8080
+  shutdown: graceful
+
+snaplink:
+  base-url: ${BASE_URL:http://localhost:8080}
+  code-length: 7
+  rate-limit:
+    requests-per-minute: ${RATE_LIMIT_PER_MINUTE:30}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true      # /actuator/health/liveness and /readiness for Kubernetes
+      show-details: never
+  metrics:
+    tags:
+      application: snaplink
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

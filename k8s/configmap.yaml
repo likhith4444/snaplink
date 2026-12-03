@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: snaplink-config
+  namespace: snaplink
+data:
+  DB_URL: jdbc:postgresql://postgres:5432/snaplink
+  DB_USERNAME: snaplink
+  REDIS_HOST: redis
+  BASE_URL: http://snaplink.local
+  RATE_LIMIT_PER_MINUTE: "30"
